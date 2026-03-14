@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Castorice // Quantum Archive - Yuffie Edition</title>
+    <style>
+        :root {
+            --bg-deep: #000000;
+            --castorice-lavender: #d8b4fe; /* El color exacto del render */
+            --lavender-glow: rgba(216, 180, 254, 0.15);
+            --pearl-white: #ffffff;
+            --text-dim: #333333;
+        }
+
+        /* CURSOR Y SEGURIDAD */
+        * { 
+            -webkit-user-drag: none; 
+            -webkit-user-select: none; 
+            user-select: none;
+            outline: none;
+            cursor: url('https://u.cubeupload.com/zmonochrome/starscursor.png'), auto;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            background-color: var(--bg-deep);
+            color: var(--pearl-white);
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            letter-spacing: 1.5px;
+        }
+
+        .security-shield {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 999; background: transparent;
+        }
+
+        /* FONDO GÉLIDO CON MATIZ LAVANDA */
+        .aura-visual {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+        }
+
+        .aura-glow {
+            position: absolute;
+            top: 50%; left: 70%;
+            width: 65vw; height: 65vh;
+            background: radial-gradient(circle, rgba(216, 180, 254, 0.04) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            animation: pulseAura 12s infinite alternate ease-in-out;
+            filter: blur(100px);
+        }
+
+        @keyframes pulseAura {
+            from { opacity: 0.2; transform: translate(-50%, -50%) scale(1); }
+            to { opacity: 0.4; transform: translate(-50%, -50%) scale(1.05); }
+        }
+
+        /* REPRODUCTOR DISCRETO */
+        .mini-player {
+            position: fixed;
+            top: 40px; left: 50px;
+            z-index: 1001;
+            width: 160px;
+            opacity: 0.2;
+            transition: opacity 0.5s ease;
+        }
+
+        .mini-player:hover { opacity: 1; }
+
+        .player-info {
+            font-size: 6px;
+            letter-spacing: 2px;
+            color: var(--castorice-lavender);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        #playBtn {
+            background: none;
+            border: 1px solid var(--castorice-lavender);
+            color: var(--castorice-lavender);
+            font-size: 6px;
+            padding: 2px 6px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .progress-bar { width: 100%; height: 1px; background: rgba(255,255,255,0.05); margin-top: 6px; }
+        #progressFill { width: 0%; height: 100%; background: var(--castorice-lavender); }
+
+        /* RENDER HONKAI STYLE */
+        .render-container {
+            position: absolute;
+            left: -50px; bottom: -5vh;
+            height: 110vh; z-index: 4;
+            pointer-events: none;
+            filter: drop-shadow(0 0 30px rgba(0,0,0,1));
+        }
+
+        .render-container img {
+            height: 100%;
+            mask-image: linear-gradient(to right, black 80%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to right, black 80%, transparent 100%);
+        }
+
+        /* BARRERA DISCRETA */
+        .divider-barrier {
+            position: absolute;
+            left: 38%; top: 50%;
+            transform: translateY(-50%) rotate(180deg);
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            color: var(--text-dim);
+            letter-spacing: 8px;
+            font-size: 7px;
+            z-index: 3;
+            opacity: 0.3;
+        }
+
+        /* CABECERA 08 */
+        .header-element {
+            position: absolute;
+            top: 50px; right: 60px;
+            text-align: right; z-index: 5;
+        }
+
+        .header-element h1 {
+            font-family: 'Georgia', serif; font-size: 75px; margin: 0;
+            color: var(--pearl-white); font-style: italic;
+            font-weight: 100; line-height: 0.75;
+            opacity: 0.8;
+        }
+
+        .header-sub-details {
+            margin-top: 10px;
+            font-size: 6px;
+            color: var(--text-dim);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .header-sub-details span { display: block; margin-bottom: 2px; }
+
+        /* YUFFIE ELEGANTE (COLOR CASTORICE) */
+        .yuffie-tag-small {
+            color: var(--castorice-lavender);
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 9px;
+            letter-spacing: 3px;
+            margin-bottom: 8px !important;
+            opacity: 0.9;
+        }
+
+        /* INFO INFERIOR */
+        .footer-info {
+            position: absolute; bottom: 60px; right: 60px;
+            text-align: right; z-index: 5;
+        }
+
+        .footer-info .main-text {
+            color: var(--text-dim);
+            font-size: 9px;
+            border-left: 1px solid var(--castorice-lavender);
+            padding-left: 10px; margin-bottom: 5px;
+            text-transform: uppercase;
+            line-height: 1.5;
+        }
+
+        /* BY NAI */
+        .author-tag {
+            position: fixed; bottom: 30px; left: 30px;
+            z-index: 1000; display: flex; align-items: center; gap: 8px;
+        }
+        .author-dot { width: 3px; height: 3px; background: var(--castorice-lavender); transform: rotate(45deg); }
+        .author-name { font-size: 6px; letter-spacing: 2px; color: var(--castorice-lavender); opacity: 0; transition: 0.5s; }
+        .author-tag:hover .author-name { opacity: 1; }
+
+        .star { position: absolute; background: white; border-radius: 50%; opacity: 0.03; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <div class="security-shield"></div>
+    <div class="aura-visual"><div class="aura-glow"></div></div>
+    <div id="stars"></div>
+
+    <audio id="audio" loop>
+        <source src="https://dl.dropboxusercontent.com/scl/fi/kc64i64gt2y79ena0fox6/Doomed-DIEI2YLYg6o.mp3?rlkey=p3z7sovg9tuezp5z5h0iqoxmn" type="audio/mpeg">
+    </audio>
+
+    <div class="mini-player">
+        <div class="player-info">Track // Doomed</div>
+        <button id="playBtn">Play</button>
+        <div class="progress-bar"><div id="progressFill"></div></div>
+    </div>
+
+    <div class="render-container">
+        <img src="https://u.cubeupload.com/zmonochrome/castoricehonkaistarr.png" alt="Castorice Honkai">
+    </div>
+
+    <div class="divider-barrier">
+        ASTRUM _ 086 // QUANTUM _ SYNC // DATA _ STREAM
+    </div>
+
+    <div class="header-element">
+        <h1>08</h1>
+        <div class="header-sub-details">
+            <span class="yuffie-tag-small">> yuffie</span>
+            <span>archive_type: critical_sync</span>
+            <span>loc: celestial_coordinate_086</span>
+        </div>
+    </div>
+
+    <div class="footer-info">
+        <div class="main-text">
+            FRAGMENTED MEMORY <span style="color:var(--pearl-white)">WITHIN THE VOID</span><br>
+            SEEKING ECHOES IN THE <span style="color:var(--castorice-lavender)">QUANTUM SEA</span>
+        </div>
+        <div style="font-size: 6px; letter-spacing: 2px; opacity: 0.3; text-transform: uppercase;">
+            STABILITY: <span style="color:var(--pearl-white)">99.8%</span> // OBSERVER: <span style="color:var(--castorice-lavender)">ACTIVE</span>
+        </div>
+    </div>
+
+    <div class="author-tag">
+        <div class="author-dot"></div>
+        <div class="author-name">BY NAI.</div>
+    </div>
+
+    <script>
+        document.onkeydown = (e) => {
+            if (e.ctrlKey && (e.keyCode === 85 || e.keyCode === 83 || e.keyCode === 73)) return false;
+        };
+
+        const audio = document.getElementById('audio');
+        const btn = document.getElementById('playBtn');
+        const fill = document.getElementById('progressFill');
+
+        btn.onclick = () => {
+            if (audio.paused) { audio.play(); btn.innerText = "Pause"; }
+            else { audio.pause(); btn.innerText = "Play"; }
+        };
+
+        audio.ontimeupdate = () => {
+            fill.style.width = (audio.currentTime / audio.duration) * 100 + "%";
+        };
+
+        document.body.addEventListener('click', () => {
+            if (audio.paused && audio.currentTime === 0) {
+                audio.play(); btn.innerText = "Pause";
+            }
+        }, { once: true });
+
+        const container = document.getElementById('stars');
+        for (let i = 0; i < 12; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = '1px'; star.style.height = '1px';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            container.appendChild(star);
+        }
+    </script>
+</body>
+</html>
